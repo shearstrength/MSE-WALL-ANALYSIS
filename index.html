@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Application</title>
+  <style>
+    :root {
+      --primary: #4b6d76;
+      --accent: #bbd0d5;
+      --bg: #f8fafc;
+      --text: #1e293b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    header {
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    input, button {
+      padding: 0.6rem 0.8rem;
+      font-size: 1rem;
+      border-radius: 6px;
+    }
+
+    input {
+      border: 1px solid #cbd5e1;
+    }
+
+    button {
+      background-color: var(--primary);
+      color: #ffffff;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: 0.92;
+    }
+
+    .result {
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      button {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Project Title</h1>
+      <p>Interactive web tool hosted on GitHub Pages.</p>
+    </header>
+
+    <section class="card">
+      <label for="userInput">Enter Value:</label>
+      <input type="number" id="userInput" placeholder="e.g. 10" />
+      <button id="calcBtn" type="button">Calculate</button>
+      <p id="output" class="result"></p>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById("calcBtn").addEventListener("click", () => {
+      const val = parseFloat(document.getElementById("userInput").value);
+      const output = document.getElementById("output");
+
+      if (isNaN(val)) {
+        output.textContent = "Please enter a valid number.";
+        return;
+      }
+
+      output.textContent = `Computed Result: ${(val * 2).toFixed(2)}`;
+    });
+  </script>
+</body>
+</html>
